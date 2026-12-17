@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s          # how often Prometheus pulls metrics
+
+rule_files:
+  - /etc/prometheus/alert_rules.yml
+
+scrape_configs:
+  - job_name: todo-app
+    metrics_path: /metrics     # the endpoint exposed by the Flask app
+    static_configs:
+      - targets: ["app:5000"]  # "app" is the compose service name

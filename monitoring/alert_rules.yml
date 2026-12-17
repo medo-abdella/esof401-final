@@ -1,0 +1,13 @@
+groups:
+  - name: todo-app-alerts
+    rules:
+      - alert: HighErrorRate
+        # more than 20% of requests returned 5xx during the last minute
+        expr: |
+          sum(rate(http_requests_total{status=~"5.."}[1m]))
+            / sum(rate(http_requests_total[1m])) > 0.2
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "High 5xx error rate on todo-app"
